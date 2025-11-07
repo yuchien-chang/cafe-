@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Register - Brew Bliss</title>
+  <link rel="stylesheet" href="style.css" />
+ 
+  <style>
+        .font_1 { font-size: 24px; }
+        .font_2 { font-size: 20px; }
+        .font_3 { font-size: 16px; }
+    </style>
+    <script>
+        function ChangeFont(fontClass) {
+          document.body.className = fontClass;
+        }
+    </script>  
+</head>
+<body>
+ 
+  <nav id="nav">
+      <div class="navTop">
+        <div class="navItem">
+          <img src="images/Contact/logo.png" alt="logo" class="logo">
+        </div>
+
+
+        <div class="navItem">
+            <a class="btn" href="index.html">Home</a>            
+            <a class="btn" href="search.html">Search</a>
+            <a class="btn" href="menu.html">Menu</a>
+        </div>
+ 
+        <div></div><div></div><div></div>
+
+        <div class="navItem navLinks">
+        <a class="btn" href="login.html">Login</a>
+          <a class="btn1" href="register.html">Register</a>
+      </div>
+    </nav>
+ 
+
+
+  <div class="login-box">
+    <h2>Register</h2>
+    <form id="registrationForm" action="register.php" method="POST">
+      <input name="email" id="email" type="email" placeholder="Email" required />
+      <input name="username" id="username" type="text" placeholder="Username" required />
+      <input name="password" id="password" type="password" 
+              placeholder="Password (min 8 characters)" minlength="8" required />
+      <input name="confirm_password" id="confirm_password" type="password" placeholder="Confirm Password " required />
+<span id="passwordMatchMessage" style="color: red; display:block; margin-bottom: 20px;"></span>
+      <button type="submit">Register</button>
+      <br><br>
+      <a href="login.html">Already have an account?</a><br>
+      <br>
+    </form>
+  </div>
+
+<script>    
+    document.addEventListener('DOMContentLoaded', function() {
+        const passwordField = document.getElementById('password');
+        const confirmPasswordField = document.getElementById('confirm_password');
+        const passwordMatchMessage = document.getElementById('passwordMatchMessage');
+        const registrationForm = document.getElementById('registrationForm');
+
+        function checkPasswords() {
+            if (passwordField.value === confirmPasswordField.value) {
+                passwordMatchMessage.textContent = ''; // Clear message if passwords match
+            } else {
+                passwordMatchMessage.textContent = 'Passwords do not match.';
+            }
+        }
+
+        // Add event listeners to check passwords on input change
+        passwordField.addEventListener('input', checkPasswords);
+        confirmPasswordField.addEventListener('input', checkPasswords);
+
+        // Prevent form submission if passwords don't match
+        registrationForm.addEventListener('submit', function(event) {
+            if (passwordField.value !== confirmPasswordField.value) {
+                event.preventDefault(); // Stop form submission
+                passwordMatchMessage.textContent = 'Passwords must match to register.';
+            }
+        });
+    });
+  </script>
+
+  <footer>
+
+  <div class="footerRight">
+      <div class="footerRightMenu">
+          <h1 class="fMenuTitle">Subscribe to our channel</h1>
+      </div>
+      <div class="footerRightMenu">
+          <h1 class="fMenuTitle">Follow Us</h1>
+          <div class="fIcons">
+              <img src="./images/Contact/facebook.png"  alt="facebook" class="fIcon">
+              <img src="./images/Contact/instagram.png" alt="instagram" class="fIcon">
+              <img src="./images/Contact/whatsapp.png" alt="whatsapp" class="fIcon">
+          </div>
+      </div>
+      <div class="footerRightMenu">
+          <span class="copyright">© 2025 Brew Bliss. All rights reserved.</span>
+      </div>
+  </div>
+</footer>
+
+
+</body>
+</html>
